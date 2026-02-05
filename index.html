@@ -6,13 +6,22 @@
 </head>
 <body>
   <script>
-    // Hora actual en España (maneja horario de verano)
-    const ahoraES = new Date(
-      new Date().toLocaleString("en-US", { timeZone: "Europe/Madrid" })
-    );
+ // Obtener fecha actual en España
+    const ahoraES = new Date();
 
-    // Número de días desde 1970 según hora española
-    const diaES = Math.floor(ahoraES.getTime() / (1000 * 60 * 60 * 24));
+    // Extraer año, mes y día según zona horaria de Madrid
+    const opciones = { timeZone: "Europe/Madrid", year: "numeric", month: "numeric", day: "numeric" };
+    const partes = new Intl.DateTimeFormat("es-ES", opciones).formatToParts(ahoraES);
+
+    const year = parseInt(partes.find(p => p.type === "year").value, 10);
+    const month = parseInt(partes.find(p => p.type === "month").value, 10) - 1; // Mes base 0
+    const day = parseInt(partes.find(p => p.type === "day").value, 10);
+
+    // Crear fecha UTC de medianoche en Madrid
+    const fechaMadrid = new Date(Date.UTC(year, month, day));
+
+    // Número de días desde 1970
+    const diaES = Math.floor(fechaMadrid.getTime() / (1000 * 60 * 60 * 24));
 
     // Alternancia diaria
     const valor = diaES % 2 === 0 ? "Hoshi" : "Yoru";
