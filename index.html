@@ -2,12 +2,21 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Hoshi / Yoru</title>
+  <title>Hoshi / Yoruaaaa</title>
 </head>
 <body>
   <script>
-    const dia = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
-    const valor = dia % 2 === 0 ? "Hoshi" : "Yoru";
+    // Hora actual en España (maneja horario de verano)
+    const ahoraES = new Date(
+      new Date().toLocaleString("en-US", { timeZone: "Europe/Madrid" })
+    );
+
+    // Número de días desde 1970 según hora española
+    const diaES = Math.floor(ahoraES.getTime() / (1000 * 60 * 60 * 24));
+
+    // Alternancia diaria
+    const valor = diaES % 2 === 0 ? "Hoshi" : "Yoru";
+
     document.body.textContent = valor;
   </script>
   <style>
