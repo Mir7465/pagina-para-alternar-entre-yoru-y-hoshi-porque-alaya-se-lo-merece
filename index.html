@@ -7,23 +7,28 @@
 <body>
   <script>
   // Obtener fecha actual en España
-  const ahoraES = new Date();
-  // Extraer año, mes y día según zona horaria de Madrid
-  const opciones = { timeZone: "Europe/Madrid", year: "numeric", month: "numeric", day: "numeric" };
-  const partes = new Intl.DateTimeFormat("es-ES", opciones).formatToParts(ahoraES);
+const ahora = new Date();
 
-  const year = parseInt(partes.find(p => p.type === "year").value, 10);
-  const month = parseInt(partes.find(p => p.type === "month").value, 10) - 1; // Mes base 0
-  const day = parseInt(partes.find(p => p.type === "day").value, 10);
+const opciones = { timeZone: "Europe/Madrid", year: "numeric", month: "numeric", day: "numeric" };
+const partes = new Intl.DateTimeFormat("es-ES", opciones).formatToParts(ahora);
 
- // Crear fecha UTC de medianoche en Madrid y sumar 1 hora
-  const fechaMadrid = new Date(Date.UTC(year, month, day) + 60 * 60 * 1000);
+const year = parseInt(partes.find(p => p.type === "year").value, 10);
+const month = parseInt(partes.find(p => p.type === "month").value, 10) - 1;
+const day = parseInt(partes.find(p => p.type === "day").value, 10);
 
-  // Número de días desde 1970
-  const diaES = Math.floor(fechaMadrid.getTime() / (1000 * 60 * 60 * 24));
+// Crear fecha en Madrid a la medianoche local
+const fechaMadrid = new Date(`UTC`);
+fechaMadrid.setFullYear(year, month, day);
+fechaMadrid.setHours(0, 0, 0, 0);
 
-  // Alternancia diaria
-  const valor = diaES % 2 === 0 ? "Hoshi" : "Yoru";
+// Alternancia según la hora española: si es antes de la 1 a.m., usar día anterior
+const opcionesHora = { timeZone: "Europe/Madrid", hour: "numeric" };
+const horaMadrid = parseInt(new Intl.DateTimeFormat("es-ES", opcionesHora).format(ahora), 10);
+
+const diaReferencia = horaMadrid >= 1 ? fechaMadrid : new Date(fechaMadrid.getTime() - 24 * 60 * 60 * 1000);
+const diaES = Math.floor(diaReferencia.getTime() / (1000 * 60 * 60 * 24));
+
+const valor = diaES % 2 === 0 ? "Hoshi" : "Yoru";
 
     document.body.textContent = valor;
   </script>
