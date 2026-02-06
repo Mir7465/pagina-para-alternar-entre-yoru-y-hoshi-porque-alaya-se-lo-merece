@@ -6,27 +6,29 @@
 </head>
 <body>
   <script>
- // Obtener fecha actual en España
-    const ahoraES = new Date();
+  // Obtener fecha actual en España
+  const ahora = new Date();
 
-    // Extraer año, mes y día según zona horaria de Madrid
-    const opciones = { timeZone: "Europe/Madrid", year: "numeric", month: "numeric", day: "numeric" };
-    const partes = new Intl.DateTimeFormat("es-ES", opciones).formatToParts(ahoraES);
+  // Obtener año, mes y día según zona horaria de Madrid
+  const opciones = { timeZone: "Europe/Madrid", year: "numeric", month: "numeric", day: "numeric" };
+  const partes = new Intl.DateTimeFormat("es-ES", opciones).formatToParts(ahora);
 
-    const year = parseInt(partes.find(p => p.type === "year").value, 10);
-    const month = parseInt(partes.find(p => p.type === "month").value, 10) - 1; // Mes base 0
-    const day = parseInt(partes.find(p => p.type === "day").value, 10);
+  const year = parseInt(partes.find(p => p.type === "year").value, 10);
+  const month = parseInt(partes.find(p => p.type === "month").value, 10) - 1; // Mes base 0
+  const day = parseInt(partes.find(p => p.type === "day").value, 10);
 
-    // Crear fecha UTC de medianoche en Madrid
-    const fechaMadrid = new Date(Date.UTC(year, month, day));
+  // Crear fecha en Madrid a medianoche local
+  const fechaMadrid = new Date(`UTC`);
+  fechaMadrid.setFullYear(year, month, day);
+  fechaMadrid.setHours(0, 0, 0, 0);
 
-    // Número de días desde 1970
-    const diaES = Math.floor(fechaMadrid.getTime() / (1000 * 60 * 60 * 24));
+  // Número de días desde 1970
+  const diaES = Math.floor(fechaMadrid.getTime() / (1000 * 60 * 60 * 24));
 
-    // Alternancia diaria
-    const valor = diaES % 2 === 0 ? "Hoshi" : "Yoru";
+  // Alternancia diaria
+  const valor = diaES % 2 === 0 ? "Hoshi" : "Yoru";
 
-    document.body.textContent = valor;
+  document.body.textContent = valor;
   </script>
   <style>
   body {
